@@ -1,16 +1,22 @@
-# React + Vite
+## My portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Hero Section](https://github.com/user-attachments/assets/e5bb133f-323d-4f7a-afe6-9af58762ccf5)
 
-Currently, two official plugins are available:
+![About me Section](https://github.com/user-attachments/assets/9bc4bc5a-ff2f-442c-b700-bd0c0d3d2b20)
+![About me Section 2](https://github.com/user-attachments/assets/3a1327ac-86f6-4265-9343-7e3a1c87e631)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Skills & Technologies](https://github.com/user-attachments/assets/3ac563e0-b7f6-4934-a95f-c6c9d65668e0)
+![Skills & Technologies 2](https://github.com/user-attachments/assets/ec7187c0-b819-44e8-b901-aa6b4beab85c)
 
-## React Compiler
+![Projects](https://github.com/user-attachments/assets/d55d0327-1700-48e0-a32c-32bf6a96f051)
+![Projects 2](https://github.com/user-attachments/assets/a17e40c8-9e07-4bd4-b684-7d8bcb83990f)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+![Get in Touch](https://github.com/user-attachments/assets/e45fbee8-47d5-47cd-96f4-55d7348762fd)
+![Get in Touch 2](https://github.com/user-attachments/assets/b45a9bcc-b871-4136-b900-9e21b027c262)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+
+
+
