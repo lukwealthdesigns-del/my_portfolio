@@ -10,6 +10,9 @@
 
 ![Projects](https://github.com/user-attachments/assets/d55d0327-1700-48e0-a32c-32bf6a96f051)
 ![Projects 2](https://github.com/user-attachments/assets/a17e40c8-9e07-4bd4-b684-7d8bcb83990f)
+![All Projects 1](https://github.com/user-attachments/assets/f9d93564-8d15-44dc-8b84-5d634fd3d193)
+![All Projects 2](https://github.com/user-attachments/assets/ae43b750-113a-4fc1-9193-fbe24bffa579)
+![All Projects 3](https://github.com/user-attachments/assets/c1f3e685-57d1-4799-bcba-5473a3d590ba)
 
 
 ![Get in Touch](https://github.com/user-attachments/assets/e45fbee8-47d5-47cd-96f4-55d7348762fd)
