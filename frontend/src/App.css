@@ -1,1 +1,78 @@
-@import 'tailwindcss'
+@import 'tailwindcss';
+
+/* ============================================================================
+   THEME VARIABLES
+   ============================================================================ */
+:root {
+  /* Light Theme Variables */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #6b7280;
+  
+  --border-color: #e5e7eb;
+  --border-color-light: #f3f4f6;
+  
+  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --gradient-secondary: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  --gradient-light: linear-gradient(135deg, #93c5fd 0%, #60a5fa 100%);
+  
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-color-light: rgba(0, 0, 0, 0.05);
+  
+  --card-bg: #ffffff;
+  --card-bg-hover: #f9fafb;
+  
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --input-text: #111827;
+  
+  --icon-color: #4b5563;
+  --icon-color-hover: #111827;
+}
+
+.dark {
+  /* Dark Theme Variables */
+  --bg-primary: #000000;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1f2937;
+  
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-tertiary: #9ca3af;
+  
+  --border-color: #374151;
+  --border-color-light: #4b5563;
+  
+  --gradient-primary: linear-gradient(135deg, #0a60a4 0%, #064473 100%);
+  --gradient-secondary: linear-gradient(135deg, #0a60a4 0%, #064473 100%);
+  --gradient-light: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --shadow-color-light: rgba(0, 0, 0, 0.2);
+  
+  --card-bg: #1f2937;
+  --card-bg-hover: #374151;
+  
+  --input-bg: #1f2937;
+  --input-border: #4b5563;
+  --input-text: #f9fafb;
+  
+  --icon-color: #9ca3af;
+  --icon-color-hover: #f9fafb;
+}
+
+/* Apply theme background to root elements */
+html, body {
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* Ensure all child elements inherit background unless overridden */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}

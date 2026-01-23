@@ -42,16 +42,13 @@ const AdminDashboard = () => {
         <div className="p-6">
             <h1 className="text-2xl font-bold mb-6">Contact Messages Dashboard</h1>
             
-            {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <div className="bg-white p-4 rounded shadow">
                     <h3 className="font-semibold">Total Messages</h3>
                     <p className="text-2xl">{contacts.length}</p>
                 </div>
-                {/* Add more stat cards */}
             </div>
 
-            {/* Messages Table */}
             <div className="bg-white rounded shadow overflow-hidden">
                 <table className="min-w-full">
                     <thead className="bg-gray-50">

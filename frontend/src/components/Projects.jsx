@@ -1,36 +1,39 @@
 import React, { useState, useEffect } from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { FaGithub, FaExternalLinkAlt, FaArrowRight } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
 // Define and export the projects array
 export const allProjects = [
     {
-        title: "Library Management System",
-        description: "An AI-powered chat assistant using natural language processing to manage library",
-        technologies: ["HTML", "CSS", "JavaScript"],
+        title: "KudiPAL",
+        description: "An AI-Powered Financial Padi for smart money management",
+        technologies: ["React", "Python", "JavaScript", "AI Stacks"],
         images: [
-            "https://github.com/user-attachments/assets/2f7a5bf3-b8ec-4739-86b4-885355ac80e6",
-            "https://github.com/user-attachments/assets/3dc324b9-794f-4da3-961d-229f76929019",
-            "https://github.com/user-attachments/assets/23c02b14-1f43-4329-925f-0f3444b513ed"
+            "https://github.com/user-attachments/assets/e051471e-649e-4001-b5c5-b6de51000fb9",
+            "https://github.com/user-attachments/assets/2ed2c16d-2141-443b-9e95-37d7b3859695",
+            "https://github.com/user-attachments/assets/ecac5345-6ac4-46f3-8848-3cb8bb18b91a",
+            "https://github.com/user-attachments/assets/babe6f69-18a1-4757-bade-c4f48836f24e",
+            "https://github.com/user-attachments/assets/d8520664-3b2d-4932-8f5b-d38ef04bd370"
         ],
         github: "#",
         demo: "#",
         status: "In Progress",
-        category: "Web Development"
+        category: "AI Development"
     },
     {
-        title: "Freshbite Cafe",
-        description: "FreshBite Cafe Digital Menu System is a simple, browser-based digital menu system that allows staff to manage menu items and customers to browse and order food.",
-        technologies: ["HTML", "CSS", "JavaScript"],
+        title: "NelFI",
+        description: "An Intelligent Student Loan Navigator Embedded in the Official NELFUND Homepage",
+        technologies: ["React", "Python", "JavaScript", "Langchain", "Langgraph"],
         images: [
-            "https://github.com/user-attachments/assets/895d1c9e-338e-4af1-b84c-3c67ecd61f83",
-            "https://github.com/user-attachments/assets/ee218e14-1fbb-4d6a-93bd-680821427d0f",
-            "https://github.com/user-attachments/assets/1fa688fa-a0fa-4e0a-9b85-d88edd3337b7"
+            "https://github.com/user-attachments/assets/9b46372a-ff12-46d3-9eef-eda86dd29882",
+            "https://github.com/user-attachments/assets/8d5efc2e-c35f-4a54-a677-cafa40d1ac05",
+            "https://github.com/user-attachments/assets/b46579ac-cd96-4c27-928c-473c91a206df"
         ],
         github: "#",
         demo: "#",
         status: "Planned",
-        category: "Frontend Development"
+        category: "AI Development"
     },
     {
         title: "Wayva AI Travel Planner",
@@ -113,6 +116,34 @@ export const allProjects = [
         category: "AI Development"
     },
     {
+        title: "Library Management System",
+        description: "An AI-powered chat assistant using natural language processing to manage library",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        images: [
+            "https://github.com/user-attachments/assets/2f7a5bf3-b8ec-4739-86b4-885355ac80e6",
+            "https://github.com/user-attachments/assets/3dc324b9-794f-4da3-961d-229f76929019",
+            "https://github.com/user-attachments/assets/23c02b14-1f43-4329-925f-0f3444b513ed"
+        ],
+        github: "#",
+        demo: "#",
+        status: "In Progress",
+        category: "Web Development"
+    },
+    {
+        title: "Freshbite Cafe",
+        description: "FreshBite Cafe Digital Menu System is a simple, browser-based digital menu system that allows staff to manage menu items and customers to browse and order food.",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        images: [
+            "https://github.com/user-attachments/assets/895d1c9e-338e-4af1-b84c-3c67ecd61f83",
+            "https://github.com/user-attachments/assets/ee218e14-1fbb-4d6a-93bd-680821427d0f",
+            "https://github.com/user-attachments/assets/1fa688fa-a0fa-4e0a-9b85-d88edd3337b7"
+        ],
+        github: "#",
+        demo: "#",
+        status: "Planned",
+        category: "Frontend Development"
+    },
+    {
         title: "Nigerian States Card",
         description: "Showing all the Nigerian States we have and their vital info in a card",
         technologies: ["React", "JavaScript"],
@@ -130,6 +161,7 @@ export const allProjects = [
 ];
 
 function Projects() {
+    const { isDarkMode } = useTheme();
     const navigate = useNavigate();
     const [currentImageIndexes, setCurrentImageIndexes] = useState({});
     
@@ -189,12 +221,12 @@ function Projects() {
     };
 
     return (
-        <section className='p-4 sm:p-6 lg:p-8 xl:p-10 bg-gradient-to-br from-black via-gray-900 to-black' id="projects">
-            <div className='text-white max-w-7xl mx-auto'>
+        <section className={`p-4 sm:p-6 lg:p-8 xl:p-10 ${isDarkMode ? 'bg-gradient-to-br from-black via-gray-900 to-black' : 'bg-gradient-to-br from-white via-blue-50 to-white'}`} id="projects">
+            <div className={`max-w-7xl mx-auto ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
                 <h2 className='font-bold text-2xl sm:text-3xl lg:text-4xl text-center mb-4 sm:mb-5'>
-                    <span className="bg-gradient-to-r from-green-400 to-green-700 bg-clip-text text-transparent">PROJECTS</span>
+                    <span className={`${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} bg-clip-text text-transparent`}>PROJECTS</span>
                 </h2>
-                <p className='text-center mb-8 sm:mb-12 lg:mb-16 max-w-2xl mx-auto px-4 sm:px-0 text-sm sm:text-base lg:text-lg text-gray-300'>
+                <p className={`text-center mb-8 sm:mb-12 lg:mb-16 max-w-2xl mx-auto px-4 sm:px-0 text-sm sm:text-base lg:text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
                     Showcasing my journey into design, web development and artificial intelligence.
                 </p>
                 
@@ -204,7 +236,7 @@ function Projects() {
                             key={index} 
                             className='relative group p-6 sm:p-8 rounded-3xl transition-all duration-500 hover:scale-105 hover:shadow-2xl overflow-hidden'
                         >
-                            <div className="absolute inset-[1px] bg-gray-900 rounded-3xl group-hover:bg-gray-800/50 transition-all duration-300"></div>
+                            <div className={`absolute inset-[1px] ${isDarkMode ? 'bg-gray-900' : 'bg-white'} rounded-3xl ${isDarkMode ? 'group-hover:bg-gray-800/50' : 'group-hover:bg-gray-100/50'} transition-all duration-300`}></div>
                             
                             <div className='relative z-10'>
                                 {/* Project Header with Image Slider */}
@@ -224,14 +256,7 @@ function Projects() {
                                                     backgroundSize: 'cover',
                                                     backgroundPosition: 'center'
                                                 }}
-                                            >
-                                                {/* Fallback if image doesn't load */}
-                                                {/* <div className="absolute inset-0 bg-gradient-to-br from-green-400 to-green-700 flex items-center justify-center">
-                                                    <span className="text-white text-sm font-medium">
-                                                        {project.title} - Image {imgIndex + 1}
-                                                    </span>
-                                                </div> */}
-                                            </div>
+                                            />
                                         ))}
                                     </div>
                                     
@@ -247,8 +272,8 @@ function Projects() {
                                                     }}
                                                     className={`w-2 h-2 rounded-full transition-all duration-300 ${
                                                         dotIndex === currentImageIndexes[index]
-                                                            ? 'bg-white scale-125'
-                                                            : 'bg-white/50 hover:bg-white/70'
+                                                            ? `${isDarkMode ? 'bg-white' : 'bg-gray-800'} scale-125`
+                                                            : `${isDarkMode ? 'bg-white/50' : 'bg-gray-800/50'} hover:${isDarkMode ? 'bg-white/70' : 'bg-gray-800/70'}`
                                                     }`}
                                                 />
                                             ))}
@@ -256,20 +281,20 @@ function Projects() {
                                     )}
                                     
                                     {/* Status Badge */}
-                                    <div className='absolute top-3 right-3 bg-black/80 backdrop-blur-sm px-3 py-2 rounded-lg border border-white/20'>
-                                        <span className='text-sm font-medium text-white'>{project.status}</span>
+                                    <div className={`absolute top-3 right-3 ${isDarkMode ? 'bg-black/80' : 'bg-white/80'} backdrop-blur-sm px-3 py-2 rounded-lg border ${isDarkMode ? 'border-white/20' : 'border-gray-300/20'}`}>
+                                        <span className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{project.status}</span>
                                     </div>
                                     
                                     {/* Image Overlay Gradient */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/image:opacity-100 transition-opacity duration-300"></div>
+                                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-t from-black/60' : 'bg-gradient-to-t from-white/60'} via-transparent to-transparent opacity-0 group-hover/image:opacity-100 transition-opacity duration-300`}></div>
                                 </div>
                                 
                                 {/* Project Content */}
                                 <div className="mt-5">
-                                    <h3 className="text-lg sm:text-xl font-bold mb-4 text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-green-400 group-hover:to-green-700 group-hover:bg-clip-text transition-all duration-300">
+                                    <h3 className={`text-lg sm:text-xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-800'} group-hover:text-transparent ${isDarkMode ? 'group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-blue-600' : 'group-hover:bg-gradient-to-r group-hover:from-[#064473] group-hover:to-[#0a60a4]'} group-hover:bg-clip-text transition-all duration-300`}>
                                         {project.title}
                                     </h3>
-                                    <p className="text-sm sm:text-base text-gray-300 mb-4 leading-relaxed">
+                                    <p className={`text-sm sm:text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-600'} mb-4 leading-relaxed`}>
                                         {project.description}
                                     </p>
                                     
@@ -280,9 +305,9 @@ function Projects() {
                                                 key={techIndex} 
                                                 className="relative px-3 py-1 rounded-lg text-xs sm:text-sm text-center whitespace-nowrap transition-all duration-300 group-hover/tech:scale-105 overflow-hidden"
                                             >
-                                                <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 opacity-20 group-hover/tech:opacity-30 transition-opacity duration-300"></div>
-                                                <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 opacity-0 group-hover/tech:opacity-10 transition-opacity duration-300"></div>
-                                                <span className="relative z-10 text-gray-300 group-hover/tech:text-white transition-colors duration-300">
+                                                <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} opacity-20 group-hover/tech:opacity-30 transition-opacity duration-300`}></div>
+                                                <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} opacity-0 group-hover/tech:opacity-10 transition-opacity duration-300`}></div>
+                                                <span className={`relative z-10 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'} group-hover/tech:${isDarkMode ? 'text-white' : 'text-gray-900'} transition-colors duration-300`}>
                                                     {tech}
                                                 </span>
                                             </span>
@@ -291,7 +316,7 @@ function Projects() {
                                     
                                     {/* Category */}
                                     <div className="mb-6 sm:mb-8 mt-6">
-                                        <span className='py-3 text-base sm:text-lg font-bold text-transparent bg-gradient-to-r from-green-400 to-green-700 bg-clip-text'>
+                                        <span className={`py-3 text-base sm:text-lg font-bold text-transparent ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} bg-clip-text`}>
                                             {project.category}
                                         </span>
                                     </div>
@@ -301,21 +326,21 @@ function Projects() {
                                 <div className="flex gap-4 sm:gap-6 justify-center sm:justify-start">
                                     <a 
                                         href={project.github} 
-                                        className="relative flex items-center gap-2 sm:gap-3 text-gray-400 font-semibold transition-all duration-300 group/link hover:scale-105"
+                                        className="relative flex items-center gap-2 sm:gap-3 font-semibold transition-all duration-300 group/link hover:scale-105"
                                     >
-                                        <div className="absolute -inset-2 bg-gradient-to-r from-green-400 to-green-700 rounded-lg opacity-0 group-hover/link:opacity-20 transition-opacity duration-300"></div>
-                                        <FaGithub className="text-lg group-hover/link:text-transparent group-hover/link:bg-gradient-to-r group-hover/link:from-green-400 group-hover/link:to-green-700 group-hover/link:bg-clip-text transition-all duration-300" /> 
-                                        <span className="group-hover/link:text-transparent group-hover/link:bg-gradient-to-r group-hover/link:from-green-400 group-hover/link:to-green-700 group-hover/link:bg-clip-text transition-all duration-300">
+                                        <div className={`absolute -inset-2 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-lg opacity-0 group-hover/link:opacity-20 transition-opacity duration-300`}></div>
+                                        <FaGithub className={`text-lg ${isDarkMode ? 'text-gray-400' : 'text-gray-500'} group-hover/link:text-transparent ${isDarkMode ? 'group-hover/link:bg-gradient-to-r group-hover/link:from-blue-400 group-hover/link:to-blue-600' : 'group-hover/link:bg-gradient-to-r group-hover/link:from-[#064473] group-hover/link:to-[#0a60a4]'} group-hover/link:bg-clip-text transition-all duration-300`} /> 
+                                        <span className={`${isDarkMode ? 'text-gray-400' : 'text-gray-500'} group-hover/link:text-transparent ${isDarkMode ? 'group-hover/link:bg-gradient-to-r group-hover/link:from-blue-400 group-hover/link:to-blue-600' : 'group-hover/link:bg-gradient-to-r group-hover/link:from-[#064473] group-hover/link:to-[#0a60a4]'} group-hover/link:bg-clip-text transition-all duration-300`}>
                                             Code
                                         </span>
                                     </a>
                                     <a 
                                         href={project.demo} 
-                                        className="relative flex items-center gap-2 sm:gap-3 text-gray-400 font-semibold transition-all duration-300 group/link hover:scale-105"
+                                        className="relative flex items-center gap-2 sm:gap-3 font-semibold transition-all duration-300 group/link hover:scale-105"
                                     >
-                                        <div className="absolute -inset-2 bg-gradient-to-r from-green-400 to-green-700 rounded-lg opacity-0 group-hover/link:opacity-20 transition-opacity duration-300"></div>
-                                        <FaExternalLinkAlt className="text-lg group-hover/link:text-transparent group-hover/link:bg-gradient-to-r group-hover/link:from-green-400 group-hover/link:to-green-700 group-hover/link:bg-clip-text transition-all duration-300" /> 
-                                        <span className="group-hover/link:text-transparent group-hover/link:bg-gradient-to-r group-hover/link:from-green-400 group-hover/link:to-green-700 group-hover/link:bg-clip-text transition-all duration-300">
+                                        <div className={`absolute -inset-2 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-lg opacity-0 group-hover/link:opacity-20 transition-opacity duration-300`}></div>
+                                        <FaExternalLinkAlt className={`text-lg ${isDarkMode ? 'text-gray-400' : 'text-gray-500'} group-hover/link:text-transparent ${isDarkMode ? 'group-hover/link:bg-gradient-to-r group-hover/link:from-blue-400 group-hover/link:to-blue-600' : 'group-hover/link:bg-gradient-to-r group-hover/link:from-[#064473] group-hover/link:to-[#0a60a4]'} group-hover/link:bg-clip-text transition-all duration-300`} /> 
+                                        <span className={`${isDarkMode ? 'text-gray-400' : 'text-gray-500'} group-hover/link:text-transparent ${isDarkMode ? 'group-hover/link:bg-gradient-to-r group-hover/link:from-blue-400 group-hover/link:to-blue-600' : 'group-hover/link:bg-gradient-to-r group-hover/link:from-[#064473] group-hover/link:to-[#0a60a4]'} group-hover/link:bg-clip-text transition-all duration-300`}>
                                             Demo
                                         </span>
                                     </a>
@@ -323,7 +348,7 @@ function Projects() {
                             </div>
 
                             {/* Hover Reflection Effect */}
-                            <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-3xl opacity-0 group-hover:opacity-5 transition-opacity duration-300 blur-xl"></div>
+                            <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-3xl opacity-0 group-hover:opacity-5 transition-opacity duration-300 blur-xl`}></div>
                         </div>
                     ))}
                 </div>
@@ -334,10 +359,9 @@ function Projects() {
                         onClick={navigateToProjectsPage}
                         className="relative group/btn text-white px-8 py-4 rounded-xl cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl font-semibold text-base sm:text-lg"
                     >
-                        {/* Gradient Border */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-xl opacity-20 blur-sm"></div>
-                        <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-xl opacity-10"></div>
-                        <div className="absolute inset-[1px] bg-gray-900 rounded-xl group-hover/btn:bg-gray-800/50 transition-all duration-300"></div>
+                        <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-xl opacity-20 blur-sm`}></div>
+                        <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-xl opacity-10`}></div>
+                        <div className={`absolute inset-[1px] ${isDarkMode ? 'bg-gray-900' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-xl ${isDarkMode ? 'group-hover/btn:bg-gray-800/50' : 'group-hover/btn:bg-gray-100/50'} transition-all duration-300`}></div>
                         
                         <span className="relative z-10 flex items-center gap-3">
                             See All Projects ({allProjects.length})
@@ -348,20 +372,20 @@ function Projects() {
 
                 {/* Call to Action */}
                 <div className="relative text-center mt-12 sm:mt-16 py-8 sm:py-10 rounded-3xl overflow-hidden group">
-                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-3xl opacity-20 blur-sm"></div>
-                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-3xl opacity-10"></div>
-                    <div className="absolute inset-[1px] bg-gray-900 rounded-3xl"></div>
+                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-3xl opacity-20 blur-sm`}></div>
+                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-3xl opacity-10`}></div>
+                    <div className={`absolute inset-[1px] ${isDarkMode ? 'bg-gray-900' : 'bg-white'} rounded-3xl`}></div>
                     
                     <div className="relative z-10">
-                        <p className="mb-6 text-lg sm:text-xl text-gray-300">
+                        <p className={`mb-6 text-lg sm:text-xl ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
                             Working on exciting AI projects that will be showcased here soon!
                         </p>
                         <button 
                             onClick={scrollToContact}
                             className="relative text-white px-8 py-4 rounded-xl cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl group/btn font-semibold text-base sm:text-lg"
                         >
-                            <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-xl"></div>
-                            <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-xl opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300 blur-md group-hover/btn:scale-110"></div>
+                            <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-xl`}></div>
+                            <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-xl opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300 blur-md group-hover/btn:scale-110`}></div>
                             
                             <span className="relative z-10 animate-pulse">
                                 Collaborate With Me

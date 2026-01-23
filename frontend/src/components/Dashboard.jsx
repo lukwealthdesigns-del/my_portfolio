@@ -12,7 +12,6 @@ import {
     FaPaperPlane
 } from 'react-icons/fa';
 
-// Backend API base URL
 const API_BASE_URL = 'http://localhost:8000';
 
 const Dashboard = () => {
@@ -24,9 +23,8 @@ const Dashboard = () => {
     const [replyMessage, setReplyMessage] = useState('');
     const [stats, setStats] = useState({});
     const [error, setError] = useState('');
-    const [activeModal, setActiveModal] = useState(null); // 'view' or 'reply'
+    const [activeModal, setActiveModal] = useState(null);
 
-    // Fetch all contacts
     const fetchContacts = async () => {
         try {
             setError('');
@@ -47,7 +45,6 @@ const Dashboard = () => {
         }
     };
 
-    // Fetch stats
     const fetchStats = async () => {
         try {
             const response = await fetch(`${API_BASE_URL}/api/stats`);
@@ -73,7 +70,6 @@ const Dashboard = () => {
         fetchStats();
     }, []);
 
-    // Update contact status
     const updateStatus = async (contactId, status) => {
         try {
             const response = await fetch(`${API_BASE_URL}/api/contacts/${contactId}/status?status=${status}`, {
@@ -95,7 +91,6 @@ const Dashboard = () => {
         }
     };
 
-    // Send reply
     const sendReply = async (contactId) => {
         if (!replyMessage.trim()) {
             alert('Please enter a reply message');
@@ -129,7 +124,6 @@ const Dashboard = () => {
         }
     };
 
-    // Filter contacts based on search and status
     const filteredContacts = contacts.filter(contact => {
         const matchesSearch = contact.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                             contact.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -141,7 +135,6 @@ const Dashboard = () => {
         return matchesSearch && matchesStatus;
     });
 
-    // Format date
     const formatDate = (dateString) => {
         if (!dateString) return 'Unknown date';
         try {
@@ -157,7 +150,6 @@ const Dashboard = () => {
         }
     };
 
-    // Get status badge color
     const getStatusColor = (status) => {
         switch (status) {
             case 'new': return 'bg-blue-500';
@@ -167,14 +159,12 @@ const Dashboard = () => {
         }
     };
 
-    // Truncate message for preview
     const truncateMessage = (message, length = 100) => {
         if (!message) return 'No message';
         if (message.length <= length) return message;
         return message.substring(0, length) + '...';
     };
 
-    // Open view modal
     const openViewModal = (contact) => {
         setSelectedContact(contact);
         setActiveModal('view');
@@ -183,14 +173,12 @@ const Dashboard = () => {
         }
     };
 
-    // Open reply modal
     const openReplyModal = (contact) => {
         setSelectedContact(contact);
         setReplyMessage('');
         setActiveModal('reply');
     };
 
-    // Close all modals
     const closeModals = () => {
         setSelectedContact(null);
         setActiveModal(null);
@@ -208,15 +196,13 @@ const Dashboard = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black p-4 sm:p-6 lg:p-8">
             <div className="max-w-7xl mx-auto">
-                {/* Header */}
                 <div className="mb-8">
                     <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
-                        Contact Messages <span className="bg-gradient-to-r from-green-400 to-green-700 bg-clip-text text-transparent">Dashboard</span>
+                        Contact Messages <span className="bg-gradient-to-r from-[#0a60a4] to-[#064473] bg-clip-text text-transparent">Dashboard</span>
                     </h1>
                     <p className="text-gray-400">Manage and respond to all contact form submissions</p>
                 </div>
 
-                {/* Stats Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                     <div className="bg-gray-800 rounded-xl p-6 text-white">
                         <div className="flex items-center justify-between">
@@ -224,7 +210,7 @@ const Dashboard = () => {
                                 <p className="text-gray-400 text-sm">Total Messages</p>
                                 <p className="text-2xl font-bold">{stats.total_contacts || 0}</p>
                             </div>
-                            <FaEnvelope className="text-green-400 text-2xl" />
+                            <FaEnvelope className="text-[#0a60a4] text-2xl" />
                         </div>
                     </div>
 
@@ -248,7 +234,7 @@ const Dashboard = () => {
                                     {stats.status_counts?.find(s => s.status === 'replied')?.count || 0}
                                 </p>
                             </div>
-                            <FaReply className="text-purple-400 text-2xl" />
+                            <FaReply className="text-[#064473] text-2xl" />
                         </div>
                     </div>
 
@@ -258,12 +244,11 @@ const Dashboard = () => {
                                 <p className="text-gray-400 text-sm">Recent (7 days)</p>
                                 <p className="text-2xl font-bold">{stats.recent_contacts || 0}</p>
                             </div>
-                            <FaCalendar className="text-green-700 text-2xl" />
+                            <FaCalendar className="text-[#0a60a4] text-2xl" />
                         </div>
                     </div>
                 </div>
 
-                {/* Filters and Search */}
                 <div className="bg-gray-800 rounded-xl p-6 mb-6">
                     <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
                         <div className="relative flex-1 w-full">
@@ -273,7 +258,7 @@ const Dashboard = () => {
                                 placeholder="Search by name, email, subject, or message..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="w-full pl-10 pr-4 py-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-green-400 focus:outline-none"
+                                className="w-full pl-10 pr-4 py-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-[#0a60a4] focus:outline-none"
                             />
                         </div>
 
@@ -281,7 +266,7 @@ const Dashboard = () => {
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
-                                className="bg-gray-700 text-white rounded-lg border border-gray-600 px-4 py-2 focus:border-green-400 focus:outline-none"
+                                className="bg-gray-700 text-white rounded-lg border border-gray-600 px-4 py-2 focus:border-[#0a60a4] focus:outline-none"
                             >
                                 <option value="all">All Status</option>
                                 <option value="new">New</option>
@@ -294,7 +279,7 @@ const Dashboard = () => {
                                     fetchContacts();
                                     fetchStats();
                                 }}
-                                className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+                                className="bg-[#0a60a4] hover:bg-[#064473] text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
                             >
                                 <FaSync />
                                 Refresh
@@ -303,7 +288,6 @@ const Dashboard = () => {
                     </div>
                 </div>
 
-                {/* Contacts Table */}
                 <div className="bg-gray-800 rounded-xl overflow-hidden">
                     {filteredContacts.length === 0 ? (
                         <div className="p-8 text-center text-gray-400">
@@ -365,7 +349,7 @@ const Dashboard = () => {
                                                     </button>
                                                     <button
                                                         onClick={() => openReplyModal(contact)}
-                                                        className="bg-purple-500 hover:bg-purple-600 text-white p-2 rounded-lg transition-colors"
+                                                        className="bg-[#0a60a4] hover:bg-[#064473] text-white p-2 rounded-lg transition-colors"
                                                         title="Reply"
                                                     >
                                                         <FaReply />
@@ -373,7 +357,7 @@ const Dashboard = () => {
                                                     {contact.status !== 'replied' && (
                                                         <button
                                                             onClick={() => updateStatus(contact.id, 'replied')}
-                                                            className="bg-green-500 hover:bg-green-600 text-white p-2 rounded-lg transition-colors"
+                                                            className="bg-[#0a60a4] hover:bg-[#064473] text-white p-2 rounded-lg transition-colors"
                                                             title="Mark as Replied"
                                                         >
                                                             <FaReply />
@@ -390,7 +374,6 @@ const Dashboard = () => {
                 </div>
             </div>
 
-            {/* View Message Modal */}
             {activeModal === 'view' && selectedContact && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
                     <div className="bg-gray-800 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
@@ -407,10 +390,9 @@ const Dashboard = () => {
                         </div>
                         
                         <div className="p-6 space-y-6">
-                            {/* Sender Info */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-12 h-12 bg-gradient-to-r from-green-400 to-green-700 rounded-full flex items-center justify-center">
+                                    <div className="w-12 h-12 bg-gradient-to-r from-[#0a60a4] to-[#064473] rounded-full flex items-center justify-center">
                                         <FaUser className="text-white" />
                                     </div>
                                     <div>
@@ -424,13 +406,11 @@ const Dashboard = () => {
                                 </div>
                             </div>
 
-                            {/* Subject */}
                             <div>
                                 <label className="text-gray-400 text-sm">Subject</label>
                                 <div className="text-white font-semibold mt-1">{selectedContact.subject}</div>
                             </div>
 
-                            {/* Message */}
                             <div>
                                 <label className="text-gray-400 text-sm">Message</label>
                                 <div className="text-white mt-2 bg-gray-700 rounded-lg p-4 whitespace-pre-wrap max-h-96 overflow-y-auto">
@@ -438,7 +418,6 @@ const Dashboard = () => {
                                 </div>
                             </div>
 
-                            {/* Client Info */}
                             <div className="text-sm text-gray-400">
                                 <div>IP: {selectedContact.ip_address || 'Unknown'}</div>
                                 <div>User Agent: {selectedContact.user_agent || 'Unknown'}</div>
@@ -457,7 +436,7 @@ const Dashboard = () => {
                                     setActiveModal('reply');
                                     setReplyMessage('');
                                 }}
-                                className="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+                                className="bg-[#0a60a4] hover:bg-[#064473] text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
                             >
                                 <FaReply />
                                 Reply to Message
@@ -467,7 +446,6 @@ const Dashboard = () => {
                 </div>
             )}
 
-            {/* Reply Modal with Original Message */}
             {activeModal === 'reply' && selectedContact && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
                     <div className="bg-gray-800 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
@@ -484,10 +462,9 @@ const Dashboard = () => {
                         </div>
                         
                         <div className="p-6 space-y-6">
-                            {/* Original Message Section */}
                             <div className="bg-gray-700 rounded-lg p-4">
                                 <h4 className="text-white font-semibold mb-3 flex items-center gap-2">
-                                    <FaUser className="text-green-400" />
+                                    <FaUser className="text-[#0a60a4]" />
                                     Original Message from {selectedContact.name}
                                 </h4>
                                 
@@ -514,7 +491,6 @@ const Dashboard = () => {
                                 </div>
                             </div>
 
-                            {/* Reply Input Section */}
                             <div>
                                 <label className="block text-gray-400 text-sm mb-2 font-semibold">
                                     Your Reply to {selectedContact.name}
@@ -523,7 +499,7 @@ const Dashboard = () => {
                                     value={replyMessage}
                                     onChange={(e) => setReplyMessage(e.target.value)}
                                     rows="8"
-                                    className="w-full bg-gray-700 text-white rounded-lg border border-gray-600 p-4 focus:border-green-400 focus:outline-none resize-vertical"
+                                    className="w-full bg-gray-700 text-white rounded-lg border border-gray-600 p-4 focus:border-[#0a60a4] focus:outline-none resize-vertical"
                                     placeholder={`Type your reply to ${selectedContact.name}...\n\nYou can reference their original message above.`}
                                 />
                                 <div className="text-xs text-gray-400 mt-2">
@@ -551,7 +527,7 @@ const Dashboard = () => {
                                 <button
                                     onClick={() => sendReply(selectedContact.id)}
                                     disabled={!replyMessage.trim()}
-                                    className="bg-green-500 hover:bg-green-600 disabled:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors flex items-center gap-2"
+                                    className="bg-[#0a60a4] hover:bg-[#064473] disabled:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors flex items-center gap-2"
                                 >
                                     <FaPaperPlane />
                                     Send Reply

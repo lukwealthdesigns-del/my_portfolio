@@ -1,8 +1,10 @@
 import React, { useState, useRef } from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { FaEnvelope, FaBehance, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaTimes, FaCheck, FaExclamationTriangle, FaPaperPlane } from 'react-icons/fa';
 import emailjs from 'emailjs-com';
 
 function Contact() {
+    const { isDarkMode } = useTheme();
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -28,7 +30,6 @@ function Contact() {
     const EMAILJS_TEMPLATE_ID = 'template_dl0ipva';
     const EMAILJS_USER_ID = 'UDqo8UtcT6rpBw460';
 
-    // Backend API URL - adjust this to match your FastAPI server
     const BACKEND_URL = 'http://localhost:8000/api/contact/submit';
 
     const validateForm = () => {
@@ -116,7 +117,6 @@ function Contact() {
             console.log('Sending request to:', BACKEND_URL);
             console.log('Request data:', formData);
 
-            // Send to your FastAPI backend
             const response = await fetch(BACKEND_URL, {
                 method: 'POST',
                 headers: {
@@ -147,11 +147,9 @@ function Contact() {
             if (response.ok && result.success) {
                 showNotification(result.message || 'Message sent successfully!', 'success');
                 
-                // Reset form
                 setFormData({ name: '', email: '', subject: '', message: '' });
                 setErrors({ name: '', email: '', subject: '', message: '' });
                 
-                // Optional: Also send email notification via EmailJS
                 try {
                     await emailjs.sendForm(
                         EMAILJS_SERVICE_ID,
@@ -180,7 +178,6 @@ function Contact() {
             
             showNotification(errorMessage, 'error');
             
-            // Fallback: Try sending only via EmailJS if backend is down
             try {
                 console.log('Attempting fallback EmailJS send...');
                 await emailjs.sendForm(
@@ -202,7 +199,9 @@ function Contact() {
     const PopupNotification = () => {
         if (!showPopup) return null;
 
-        const bgColor = popupType === 'success' ? 'bg-gradient-to-r from-green-400 to-green-700' : 'bg-red-600';
+        const bgColor = popupType === 'success' 
+            ? (isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]') 
+            : 'bg-red-600';
         const Icon = popupType === 'success' ? FaCheck : FaExclamationTriangle;
 
         return (
@@ -224,80 +223,74 @@ function Contact() {
     };
 
     return(
-        <section className='p-4 sm:p-6 lg:p-8 xl:p-10 bg-gradient-to-br from-black via-gray-900 to-black' id="contact">
+        <section className={`p-4 sm:p-6 lg:p-8 xl:p-10 ${isDarkMode ? 'bg-gradient-to-br from-black via-gray-900 to-black' : 'bg-gradient-to-br from-white via-blue-50 to-white'}`} id="contact">
             <PopupNotification />
             
-            <div className='text-white max-w-7xl mx-auto'>
+            <div className={`max-w-7xl mx-auto ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
                 <h2 className='font-bold text-2xl sm:text-3xl lg:text-4xl text-center mb-4 sm:mb-5'>
-                    Get In <span className="bg-gradient-to-r from-green-400 to-green-700 bg-clip-text text-transparent">Touch</span>
+                    Get In <span className={`${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} bg-clip-text text-transparent`}>Touch</span>
                 </h2>
-                <p className='text-center mb-8 sm:mb-12 lg:mb-16 max-w-2xl mx-auto px-4 sm:px-0 text-sm sm:text-base lg:text-lg text-gray-300'>
+                <p className={`text-center mb-8 sm:mb-12 lg:mb-16 max-w-2xl mx-auto px-4 sm:px-0 text-sm sm:text-base lg:text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
                     Ready to collaborate on AI projects? Let's discuss how we can work together.
                 </p>
                 
                 <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 xl:gap-16'>
-                    {/* Contact Info Section */}
                     <div className='flex flex-col'>
-                        <h3 className='text-xl sm:text-2xl lg:text-3xl font-semibold mb-4 text-white'>
-                            Let's <span className="bg-gradient-to-r from-green-400 to-green-700 bg-clip-text text-transparent">Connect</span>
+                        <h3 className={`text-xl sm:text-2xl lg:text-3xl font-semibold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
+                            Let's <span className={`${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} bg-clip-text text-transparent`}>Connect</span>
                         </h3>
-                        <p className='text-gray-300 mb-6 sm:mb-8 lg:mb-10 text-sm sm:text-base lg:text-lg leading-relaxed'>
+                        <p className={`${isDarkMode ? 'text-gray-300' : 'text-gray-600'} mb-6 sm:mb-8 lg:mb-10 text-sm sm:text-base lg:text-lg leading-relaxed`}>
                             I'm always interested in discussing AI projects, research opportunities, 
                             or potential collaborations. Feel free to reach out!
                         </p>
                         
-                        {/* Contact Items */}
                         <div className='flex flex-col gap-4 sm:gap-5 lg:gap-6 mb-6 sm:mb-8 lg:mb-10'>
-                            {/* Email */}
                             <div className='flex items-center gap-3 sm:gap-4 group'>
                                 <div className='relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-all duration-300'>
-                                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-full opacity-90"></div>
-                                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"></div>
+                                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-full opacity-90`}></div>
+                                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm`}></div>
                                     <FaEnvelope className='text-lg sm:text-xl text-white relative z-10' />
                                 </div>
                                 <div>
-                                    <h4 className='font-semibold text-gray-400 text-sm sm:text-base'>Email</h4>
+                                    <h4 className={`font-semibold text-sm sm:text-base ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>Email</h4>
                                     <a 
                                         href='mailto:lukwealthdesigns@gmail.com' 
-                                        className='text-gray-300 hover:text-transparent hover:bg-gradient-to-r hover:from-green-400 hover:to-green-700 hover:bg-clip-text transition-all duration-300 text-sm sm:text-base break-all'
+                                        className={`${isDarkMode ? 'text-gray-300 hover:text-transparent hover:bg-gradient-to-r hover:from-blue-400 hover:to-blue-600' : 'text-gray-600 hover:text-transparent hover:bg-gradient-to-r hover:from-[#064473] hover:to-[#0a60a4]'} hover:bg-clip-text transition-all duration-300 text-sm sm:text-base break-all`}
                                     >
                                         lukwealthdesigns@gmail.com
                                     </a>
                                 </div>
                             </div>
                             
-                            {/* Phone */}
                             <div className='flex items-center gap-3 sm:gap-4 group'>
                                 <div className='relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-all duration-300'>
-                                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-full opacity-90"></div>
-                                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"></div>
+                                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-full opacity-90`}></div>
+                                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm`}></div>
                                     <FaPhone className='text-lg sm:text-xl text-white relative z-10' />
                                 </div>
                                 <div>
-                                    <h4 className='font-semibold text-gray-400 text-sm sm:text-base'>Phone</h4>
-                                    <p className='text-gray-300 hover:text-transparent hover:bg-gradient-to-r hover:from-green-400 hover:to-green-700 hover:bg-clip-text transition-all duration-300 text-sm sm:text-base'>
+                                    <h4 className={`font-semibold text-sm sm:text-base ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>Phone</h4>
+                                    <p className={`${isDarkMode ? 'text-gray-300 hover:text-transparent hover:bg-gradient-to-r hover:from-blue-400 hover:to-blue-600' : 'text-gray-600 hover:text-transparent hover:bg-gradient-to-r hover:from-[#064473] hover:to-[#0a60a4]'} hover:bg-clip-text transition-all duration-300 text-sm sm:text-base`}>
                                         +234 7085125588
                                     </p>
                                 </div>
                             </div>
                             
-                            {/* Location */}
                             <div className='flex items-center gap-3 sm:gap-4 group'>
                                 <div className='relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-all duration-300'>
-                                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-full opacity-90"></div>
-                                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"></div>
+                                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-full opacity-90`}></div>
+                                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm`}></div>
                                     <FaMapMarkerAlt className='text-lg sm:text-xl text-white relative z-10' />
                                 </div>
                                 <div>
-                                    <h4 className='font-semibold text-gray-400 text-sm sm:text-base'>Location</h4>
-                                    <p className='text-gray-300 hover:text-transparent hover:bg-gradient-to-r hover:from-green-400 hover:to-green-700 hover:bg-clip-text transition-all duration-300 text-sm sm:text-base'>
+                                    <h4 className={`font-semibold text-sm sm:text-base ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>Location</h4>
+                                    <p className={`${isDarkMode ? 'text-gray-300 hover:text-transparent hover:bg-gradient-to-r hover:from-blue-400 hover:to-blue-600' : 'text-gray-600 hover:text-transparent hover:bg-gradient-to-r hover:from-[#064473] hover:to-[#0a60a4]'} hover:bg-clip-text transition-all duration-300 text-sm sm:text-base`}>
                                         Available for remote work worldwide
                                     </p>
                                 </div>
                             </div>
                         </div>
                         
-                        {/* Social Links */}
                         <div className='flex gap-3 sm:gap-4'>
                             {[
                                 { href: "https://www.linkedin.com/in/lukman-ibrahim-21ba67276", icon: <FaLinkedin />, label: "LinkedIn" },
@@ -312,13 +305,11 @@ function Contact() {
                                     rel='noopener noreferrer'
                                     aria-label={social.label}
                                 >
-                                    {/* Gradient Border */}
-                                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-full opacity-80"></div>
-                                    <div className="absolute inset-[1px] bg-black rounded-full group-hover:bg-transparent transition-all duration-300"></div>
-                                    {/* Hover Reflection */}
-                                    <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"></div>
+                                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-full opacity-80`}></div>
+                                    <div className={`absolute inset-[1px] ${isDarkMode ? 'bg-black' : 'bg-white'} rounded-full group-hover:bg-transparent transition-all duration-300`}></div>
+                                    <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm`}></div>
                                     
-                                    <div className="text-lg sm:text-xl text-gray-200 group-hover:text-white relative z-10 transition-colors duration-300">
+                                    <div className={`text-lg sm:text-xl ${isDarkMode ? 'text-gray-200' : 'text-gray-600'} group-hover:text-white relative z-10 transition-colors duration-300`}>
                                         {social.icon}
                                     </div>
                                 </a>
@@ -326,17 +317,14 @@ function Contact() {
                         </div>
                     </div>
                     
-                    {/* Contact Form Section */}
                     <div className='relative p-6 sm:p-8 lg:p-10 rounded-3xl transition-all duration-500 hover:shadow-2xl'>
-                        {/* Gradient Border Effect */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-3xl opacity-20 blur-sm"></div>
-                        <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-3xl opacity-10"></div>
-                        <div className="absolute inset-[1px] bg-gray-900 rounded-3xl"></div>
+                        <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-3xl opacity-20 blur-sm`}></div>
+                        <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-3xl opacity-10`}></div>
+                        <div className={`absolute inset-[1px] ${isDarkMode ? 'bg-gray-900' : 'bg-white'} rounded-3xl`}></div>
                         
                         <form ref={formRef} onSubmit={handleSubmit} className='relative z-10 space-y-4 sm:space-y-5 lg:space-y-6'>
-                            {/* Name Field */}
                             <div>
-                                <label htmlFor="name" className='block text-sm sm:text-base font-medium text-white mb-2'>
+                                <label htmlFor="name" className={`block text-sm sm:text-base font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'} mb-2`}>
                                     Full Name *
                                 </label>
                                 <input
@@ -348,7 +336,7 @@ function Contact() {
                                     className={`w-full px-4 py-3 rounded-xl focus:outline-none transition-all duration-200 text-sm sm:text-base ${
                                         errors.name 
                                             ? 'border-2 border-red-500 bg-red-500/10 text-red-200 placeholder-red-300' 
-                                            : 'border-2 border-gray-600 bg-gray-800/50 text-white placeholder-gray-400 focus:border-transparent focus:bg-gradient-to-r focus:from-green-400/20 focus:to-green-700/20 focus:ring-2 focus:ring-green-400'
+                                            : `border-2 ${isDarkMode ? 'border-gray-600 bg-gray-800/50 text-white placeholder-gray-400' : 'border-gray-300 bg-gray-100/50 text-gray-800 placeholder-gray-500'} focus:border-transparent ${isDarkMode ? 'focus:bg-gradient-to-r focus:from-blue-400/20 focus:to-blue-600/20 focus:ring-2 focus:ring-blue-400' : 'focus:bg-gradient-to-r focus:from-[#064473]/20 focus:to-[#0a60a4]/20 focus:ring-2 focus:ring-[#064473]'}`
                                     }`}
                                     placeholder="Enter your full name"
                                 />
@@ -360,9 +348,8 @@ function Contact() {
                                 )}
                             </div>
                             
-                            {/* Email Field */}
                             <div>
-                                <label htmlFor="email" className='block text-sm sm:text-base font-medium text-white mb-2'>
+                                <label htmlFor="email" className={`block text-sm sm:text-base font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'} mb-2`}>
                                     Email Address *
                                 </label>
                                 <input
@@ -374,7 +361,7 @@ function Contact() {
                                     className={`w-full px-4 py-3 rounded-xl focus:outline-none transition-all duration-200 text-sm sm:text-base ${
                                         errors.email 
                                             ? 'border-2 border-red-500 bg-red-500/10 text-red-200 placeholder-red-300' 
-                                            : 'border-2 border-gray-600 bg-gray-800/50 text-white placeholder-gray-400 focus:border-transparent focus:bg-gradient-to-r focus:from-green-400/20 focus:to-green-700/20 focus:ring-2 focus:ring-green-400'
+                                            : `border-2 ${isDarkMode ? 'border-gray-600 bg-gray-800/50 text-white placeholder-gray-400' : 'border-gray-300 bg-gray-100/50 text-gray-800 placeholder-gray-500'} focus:border-transparent ${isDarkMode ? 'focus:bg-gradient-to-r focus:from-blue-400/20 focus:to-blue-600/20 focus:ring-2 focus:ring-blue-400' : 'focus:bg-gradient-to-r focus:from-[#064473]/20 focus:to-[#0a60a4]/20 focus:ring-2 focus:ring-[#064473]'}`
                                     }`}
                                     placeholder="Enter your email address"
                                 />
@@ -386,9 +373,8 @@ function Contact() {
                                 )}
                             </div>
                             
-                            {/* Subject Field */}
                             <div>
-                                <label htmlFor="subject" className='block text-sm sm:text-base font-medium text-white mb-2'>
+                                <label htmlFor="subject" className={`block text-sm sm:text-base font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'} mb-2`}>
                                     Subject *
                                 </label>
                                 <input
@@ -400,7 +386,7 @@ function Contact() {
                                     className={`w-full px-4 py-3 rounded-xl focus:outline-none transition-all duration-200 text-sm sm:text-base ${
                                         errors.subject 
                                             ? 'border-2 border-red-500 bg-red-500/10 text-red-200 placeholder-red-300' 
-                                            : 'border-2 border-gray-600 bg-gray-800/50 text-white placeholder-gray-400 focus:border-transparent focus:bg-gradient-to-r focus:from-green-400/20 focus:to-green-700/20 focus:ring-2 focus:ring-green-400'
+                                            : `border-2 ${isDarkMode ? 'border-gray-600 bg-gray-800/50 text-white placeholder-gray-400' : 'border-gray-300 bg-gray-100/50 text-gray-800 placeholder-gray-500'} focus:border-transparent ${isDarkMode ? 'focus:bg-gradient-to-r focus:from-blue-400/20 focus:to-blue-600/20 focus:ring-2 focus:ring-blue-400' : 'focus:bg-gradient-to-r focus:from-[#064473]/20 focus:to-[#0a60a4]/20 focus:ring-2 focus:ring-[#064473]'}`
                                     }`}
                                     placeholder="What is this regarding?"
                                 />
@@ -412,9 +398,8 @@ function Contact() {
                                 )}
                             </div>
                             
-                            {/* Message Field */}
                             <div>
-                                <label htmlFor="message" className='block text-sm sm:text-base font-medium text-white mb-2'>
+                                <label htmlFor="message" className={`block text-sm sm:text-base font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'} mb-2`}>
                                     Message *
                                 </label>
                                 <textarea
@@ -426,7 +411,7 @@ function Contact() {
                                     className={`w-full px-4 py-3 rounded-xl focus:outline-none transition-all duration-200 resize-vertical text-sm sm:text-base ${
                                         errors.message 
                                             ? 'border-2 border-red-500 bg-red-500/10 text-red-200 placeholder-red-300' 
-                                            : 'border-2 border-gray-600 bg-gray-800/50 text-white placeholder-gray-400 focus:border-transparent focus:bg-gradient-to-r focus:from-green-400/20 focus:to-green-700/20 focus:ring-2 focus:ring-green-400'
+                                            : `border-2 ${isDarkMode ? 'border-gray-600 bg-gray-800/50 text-white placeholder-gray-400' : 'border-gray-300 bg-gray-100/50 text-gray-800 placeholder-gray-500'} focus:border-transparent ${isDarkMode ? 'focus:bg-gradient-to-r focus:from-blue-400/20 focus:to-blue-600/20 focus:ring-2 focus:ring-blue-400' : 'focus:bg-gradient-to-r focus:from-[#064473]/20 focus:to-[#0a60a4]/20 focus:ring-2 focus:ring-[#064473]'}`
                                     }`}
                                     placeholder="Tell me about your project or inquiry..."
                                 ></textarea>
@@ -438,18 +423,15 @@ function Contact() {
                                 )}
                             </div>
                             
-                            {/* Submit Button */}
                             <button 
                                 type="submit" 
                                 disabled={isSubmitting}
                                 className="relative w-full py-4 px-6 rounded-xl font-semibold transition-all duration-300 group overflow-hidden"
                             >
-                                {/* Gradient Background */}
-                                <div className={`absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-xl transition-all duration-300 ${
+                                <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-xl transition-all duration-300 ${
                                     isSubmitting ? 'opacity-50' : 'opacity-90'
                                 }`}></div>
-                                {/* Hover Reflection */}
-                                <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-700 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-md group-hover:scale-110"></div>
+                                <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-blue-400 to-blue-600' : 'bg-gradient-to-r from-[#064473] to-[#0a60a4]'} rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-md group-hover:scale-110`}></div>
                                 
                                 <span className="relative z-10 flex items-center justify-center gap-3 text-white">
                                     {isSubmitting ? (

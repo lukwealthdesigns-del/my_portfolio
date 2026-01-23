@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext'; // Add this import
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,61 +10,54 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Dashboard from './components/Dashboard';
 import ProjectsPage from './components/ProjectsPage';
+import AIChatButton from './components/AIChatButton';
+import AIChatPage from './components/AIChatPage';
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
-
-  // Apply theme to entire app
-  useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    } else {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDarkMode]);
-
   return (
-    <Router>
-      <div className={`App transition-colors duration-300 ${isDarkMode ? 'dark' : 'light'}`}>
-        <Routes>
-          <Route path="/projects" element={<ProjectsPage isDarkMode={isDarkMode} />} />
-          <Route path="/dashboard" element={<Dashboard isDarkMode={isDarkMode} />} />
-          <Route path="/" element={
-            <div className={`min-h-screen px-1 md:px-20 transition-colors duration-300 ${
-              isDarkMode ? 'bg-black' : 'bg-white'
-            }`}>
-              <Header isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
-              
-              <section id="home">
-                <Hero isDarkMode={isDarkMode} />
-              </section>
-              
-              <section id="about">
-                <About isDarkMode={isDarkMode} />
-              </section>
-              
-              <section id="skills">
-                <Skills isDarkMode={isDarkMode} />
-              </section>
-              
-              <section id="projects">
-                <Projects isDarkMode={isDarkMode} />
-              </section>
-              
-              <section id="contact">
-                <Contact isDarkMode={isDarkMode} />
-              </section>
-              
-              <section id="footer">
-                <Footer isDarkMode={isDarkMode} />
-              </section>
-            </div>
-          } />
-        </Routes>
-      </div>
-    </Router>
+    <ThemeProvider> {/* Wrap entire app with ThemeProvider */}
+      <Router>
+        <div className="App transition-colors duration-300">
+          <AIChatButton />
+          
+          <Routes>
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/ai-chat" element={<AIChatPage />} />
+            
+            <Route path="/" element={
+              <div className="min-h-screen px-1 md:px-20 transition-colors duration-300">
+                <Header />
+                
+                <section id="home">
+                  <Hero />
+                </section>
+                
+                <section id="about">
+                  <About />
+                </section>
+                
+                <section id="skills">
+                  <Skills />
+                </section>
+                
+                <section id="projects">
+                  <Projects />
+                </section>
+                
+                <section id="contact">
+                  <Contact />
+                </section>
+                
+                <section id="footer">
+                  <Footer />
+                </section>
+              </div>
+            } />
+          </Routes>
+        </div>
+      </Router>
+    </ThemeProvider>
   );
 }
 

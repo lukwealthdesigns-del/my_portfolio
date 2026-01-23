@@ -36,4 +36,3 @@ def create_tables():
     print("Tables created successfully")
 
 # Initialize tables when module is imported
-create_tables()
